@@ -1,0 +1,4 @@
+Hello! This is a sample file.
+It contains multiple lines of text.
+Python is reading this file.
+Have a great day!

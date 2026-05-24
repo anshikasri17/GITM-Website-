@@ -1,0 +1,720 @@
+*{
+    margin: 0;
+    padding: 0;
+    /* border: 1px solid yellow; */
+}
+
+@font-face {
+    font-family: myFirstFont;
+    src: url(../Poppins/Poppins-Regular.ttf);
+}
+    @font-face {
+    font-family: bold;
+    src: url(../Poppins/Poppins-Bold.ttf);
+}
+
+@font-face {
+    font-family: secound;
+    src: url(../Poppins/Poppins-Bold.ttf);
+}
+
+h1{
+    font-family: bold;
+}
+
+body{
+    font-family: myFirstFont,Verdana, Geneva, Tahoma, sans-serif;
+    cursor:default;
+}
+
+    /* Website Scrollerbar */
+    body::-webkit-scrollbar {
+        width: 5px !important;
+        height: 5px !important;
+    }
+    body::-webkit-scrollbar-track {
+        background: #3838387c !important;
+    }
+    body::-webkit-scrollbar-thumb {
+        background-color: #e0120ba4 !important;
+        border: 1px solid #ff020279 !important;
+        border-radius: 1px !important;
+    }
+
+.header{
+    min-height: 100vh;
+    width: 100%;
+    background-image: linear-gradient(rgba(4,9,30,0.6),rgba(4,9,30,0.6)),url(back.jpeg);
+    background-position: center;
+    background-size: cover;
+    position: relative;
+}
+nav{
+    display: flex;
+    padding: 2% 6%;
+    justify-content: space-between;
+    align-items: center;
+}
+nav img{
+    width: 150px;
+}
+.nav-links{
+    flex: 1;
+    text-align: right;
+    
+}
+.nav-links ul li{
+    list-style: none;
+    display: inline-block;
+    padding: 8px 12px;
+    position: relative;
+    
+}
+.nav-links a{
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    
+}
+.nav-links ul li::after{
+    content: '';
+    width: 0%;
+    height: 2px;
+    background: #ff0000;
+    display: block;
+    margin: auto;
+    transition: 0.5s;
+    
+}
+.nav-links ul li:hover::after{
+    width: 100%;
+    
+}
+.text-box{
+    width: 90%;
+    color: #fff;
+    position:absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%,50%);
+    text-align: center;
+}
+.text-box h1{
+    font-size: 62px;
+    font-weight: bold;
+
+}
+.text-box p{
+    margin: 10px 0 40px;
+    font-size: 14px;
+    color: #fff;
+    
+}
+.hero-btn{
+    display: inline-block;
+    text-decoration: none;
+    color: yellow;
+    border: 2px solid yellow;
+    padding: 12px 34px;
+    font-size: 13px;
+    background: transparent;
+    position: relative;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.hero-btn:hover{
+    color: black;
+    border: 2px solid yellow;
+    background:yellow;
+    transition: 0.5s;
+}
+
+.icon{
+    display:none;
+}
+
+/* Course */
+/* Global resets */
+.course {
+    background-color: #7bb1f3; /* White background for course box */
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    margin-top: 60px;
+    max-width: 1200px;
+    margin: 50px auto;
+    text-align: center;
+    animation: fadeInUp 1s ease-out;
+}
+
+/* Fade-in animation for course section */
+@keyframes fadeInUp {
+    0% {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #2d3e50;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: textGlow 2s ease-out infinite alternate;
+}
+
+/* Glowing effect for the heading */
+@keyframes textGlow {
+    0% {
+        text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    }
+    100% {
+        text-shadow: 2px 2px 15px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.5);
+    }
+}
+
+h1, .course p {
+    animation: fadeIn 1.5s ease-out;
+}
+
+/* Animations for Course Paragraph */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Course Container */
+/* Course Section */
+.course {
+    background-color: #7bb1f3; /* White background for course box */
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    margin-top: 60px;
+    max-width: 1200px;
+    margin: 50px auto;
+    text-align: center;
+    animation: fadeInUp 1s ease-out;
+}
+
+/* Fade-in animation for course section */
+@keyframes fadeInUp {
+    0% {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #2d3e50;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: textGlow 2s ease-out infinite alternate;
+}
+
+/* Glowing effect for the heading */
+@keyframes textGlow {
+    0% {
+        text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    }
+    100% {
+        text-shadow: 2px 2px 15px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.5);
+    }
+}
+
+h1, .course p {
+    animation: fadeIn 1.5s ease-out;
+}
+
+/* Animations for Course Paragraph */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Course Container */
+.course-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+/* Course Card Styling */
+.course-card {
+    width: 45%;
+    background: linear-gradient(135deg, #0e1575, #4c9e8f);
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease-in-out;
+    opacity: 0;
+    transform: translateY(100px);
+    animation: slideIn 1s forwards ease-out;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Ensures button stays at the bottom */
+}
+
+/* Animation for Course Cards */
+@keyframes slideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(100px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.course-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Course Image */
+.course-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.4s ease-out;
+}
+
+.course-card:hover .course-img {
+    transform: scale(1.1);
+}
+
+/* Course Info Styling */
+.course-info {
+    padding: 20px;
+    text-align: center;
+    flex-grow: 1; /* Allow this section to grow and take available space */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Ensures content and button are spaced */
+}
+
+/* Title for Each Course */
+.course-info h2 {
+    font-size: 1.8em;
+    color: #fff;
+    font-weight: bold;
+    margin: 15px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s ease-in-out;
+}
+
+.course-info h2:hover {
+    color: #ffe600; /* Bright yellow on hover */
+}
+
+/* Description Styling */
+.course-info p {
+    color: #fff;
+    font-weight: 300;
+    margin-bottom: 20px;
+}
+
+/* Call to Action Button Styling */
+.cta-btn {
+    padding: 12px 30px;
+    background: #ff6f61; /* Vibrant red-orange */
+    color: #fff;
+    font-weight: bold;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: background 0.4s ease-out;
+    display: inline-block;
+    margin-top: 20px; /* Ensure button has some space from the content */
+}
+
+.cta-btn:hover {
+    background: #ff9b85; /* Lighter color for hover */
+}
+
+/* Branches List (appears only when hovering over BTech or MBA) */
+.branches-list {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0); /* Initially hidden */
+    opacity: 0;
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    width: 280px;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+    z-index: 10;
+    max-height: 300px;
+    overflow-y: auto; /* Make the list scrollable if it's too long */
+}
+
+/* Make the list visible on hover */
+.course-card:hover .branches-list {
+    transform: translate(-50%, -50%) scale(1); /* Centered and expanded */
+    opacity: 1;
+}
+
+/* Branches List Items */
+.branches-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.branches-list ul li {
+    padding: 12px 18px;
+    margin: 10px 0;
+    border-radius: 8px;
+    font-size: 1.1em;
+    color: #333;
+    background-color: #f1f1f1;
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.3s ease-out;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover Effects for Branches */
+.branches-list ul li:hover {
+    background-color: #ff6f61; /* Vibrant red-orange on hover */
+    color: #fff;
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Modal Styling */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    width: 50%;
+    max-width: 700px;
+    text-align: center;
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.2);
+    animation: zoomIn 0.5s ease-out;
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 2em;
+    color: #2d3e50;
+    cursor: pointer;
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+    .course-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .course-card {
+        width: 80%;
+    }
+
+    .modal-content {
+        width: 80%;
+    }
+}
+
+/* Campus Section */
+/* Campus Section */
+.campus {
+    background: linear-gradient(135deg, #ef51b7, #eaaacd);
+    padding: 70px 0;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); /* Adding box shadow to entire section */
+    border-radius: 20px; /* Adding border radius to the entire section */
+    margin-top: 60px; /* Space from top */
+    max-width: 1300px;
+    margin: 50px auto; /* Center the section */
+}
+
+/* Marquee Styling for Main Heading */
+.marquee marquee {
+    font-size: 36px;
+    font-weight: bold;
+    color: #333;
+    letter-spacing: 2px;
+}
+
+/* Campus Content - Layout Styling */
+.campus-content {
+    display: flex;
+    flex-wrap: wrap; /* Ensures the columns are stacked on smaller screens */
+    justify-content: center; /* Centers the columns */
+    gap: 30px; /* Gap between each column */
+    margin-top: 50px;
+    align-items: center;
+}
+
+/* Campus Column Styles */
+.campus-col {
+    position: relative;
+    width: 300px; /* Width of each box */
+    height: 350px; /* Height of each box */
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background-color: rgba(7, 121, 121, 0.8); /* Slight background color */
+    transition: transform 0.3s ease;
+    color: #fff;
+    text-align: center;
+}
+
+.campus-col:hover {
+    transform: scale(1.05); /* Slight zoom effect on hover */
+}
+
+/* Background Colors for Each Section */
+.environment {
+    background-color: rgba(34, 193, 195, 0.8); /* Teal */
+}
+
+.community {
+    background-color: rgba(253, 187, 45, 0.8); /* Yellow */
+}
+
+.education {
+    background-color: rgba(73, 81, 240, 0.8); /* Blue */
+}
+
+/* Image Styles */
+.campus-col img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image maintains aspect ratio without distortion */
+    transition: opacity 0.5s ease;
+    filter: none; /* Remove brightness effect before hover */
+}
+
+/* Layer Styles (Text and Background) */
+.layer {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.5); /* Dark background for text */
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    width: 80%;
+    text-align: center;
+}
+
+.campus-col:hover .layer {
+    opacity: 1; /* Show text layer on hover */
+}
+
+/* Text Styling for Layer */
+.layer h3 {
+    font-size: 28px;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.layer p {
+    font-size: 18px;
+}
+
+/* Facilities Section */
+.facilities {
+    background: linear-gradient(135deg, #01662f, #60dfb5);
+    padding: 80px 0;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    margin-top: 60px;
+    max-width: 1300px;
+    margin: 50px auto;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); /* Shadow to add depth */
+    border-radius: 20px; /* Rounded corners for the whole section */
+    
+}
+
+/* Container for the columns */
+.facilities-container {
+    display: flex;
+    justify-content: space-between; /* Ensures the boxes are spaced out horizontally */
+    gap: 5px; /* Reduced gap between the boxes to bring them closer */
+    margin-top: 50px;
+    align-items: center;
+    margin-left: 50px;
+    margin-right: 50px;
+    object-fit: cover;
+   
+}
+
+/* Facility Box Styles */
+.facilities-col {
+    position: relative;
+    width: 350px; /* Fixed width for each box */
+    height: 300px; /* Fixed height for each box */
+    overflow: hidden; /* Ensure no content overflows */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background-color: rgba(7, 121, 121, 0.8);
+    transition: transform 0.3s ease;
+    color: #fff;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Image Styling */
+.facilities-col .facilities-img {
+    width: 100%; /* Make the image fill the container */
+    height: 100%; /* Make the image fill the container */
+    object-fit: cover; /* Ensure image covers the entire container */
+    border-radius: 10px; /* Optional: rounded corners for the image */
+}
+
+/* Layer Text Styling */
+.facilities-col .layer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    border-radius: 5px;
+    z-index: 1; /* Ensure it stays above the image */
+    transition: transform 0.3s ease;
+    transform: translateY(100%); /* Start below the image */
+}
+.facilities-col:hover {
+    transform: scale(1.05); /* Slight zoom effect on hover */
+}
+/* On hover, slide the layer up */
+.facilities-col:hover .layer {
+    transform: translateY(0); /* Slide the layer up on hover */
+}
+
+/* Hover Effect: Text color changes */
+.facilities-col:hover .layer h3,
+.facilities-col:hover .layer p {
+    color: #fff; /* Optional: change text color on hover */
+}
+
+
+/* Text Layer (appears on hover) */
+.layer {
+    position: absolute;
+    bottom: 10%; /* Place the text at the bottom of the box */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.5); /* Dark background for text */
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    opacity: 0; /* Initially hidden */
+    transition: opacity 0.5s ease; /* Smooth transition for opacity */
+    width: 80%;
+    text-align: center;
+}
+
+.facilities-col:hover .layer {
+    opacity: 1; /* Text appears on hover */
+}
+
+/* Text Styling for Layer */
+.layer h3 {
+    font-size: 28px;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.layer p {
+    font-size: 18px;
+}
+
+/* Related Content on Hover (hidden initially) */
+.related-content {
+    position: absolute;
+    top: 25%; /* Place it in the middle */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.6); /* Dark background for the content */
+    color: #fff;
+    padding: 15px 25px;
+    border-radius: 10px;
+    opacity: 0; /* Initially hidden */
+    transition: opacity 0.5s ease;
+    width: 80%;
+    text-align: center;
+}
+
+.facilities-col:hover .related-content {
+    opacity: 1; /* Show related content on hover */
+}
+
+/* Styling for the Related Content Text */
+.related-content h4 {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.related-content p {
+    font-size: 16px;
+}
+

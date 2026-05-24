@@ -1,0 +1,239 @@
+<!DOCTYPE <html>
+<html lang="en">
+<head>
+     <meta name="viewport"content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+ <meta name="keywords" content="Goel institute of technology and managment">
+   <title>Goel group of institutions</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+    <section class="header">
+        <nav>
+            <a href="index.html"><img src="logo_gitm-removebg-preview.png" id="logo-img"></a>
+            <div class="nav-links" id="navLinks">
+            <span class="icon" onclick="hidemenu()">&#10005;</span>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="Admission_page.html">Admission</a></li>
+                    <li><a href="#course_call">Course</a></li>
+                    <li><a href="fees_page.html">Fees</a></li>
+                    <li><a href="Contact_page.html">Contact</a></li>
+                </ul>
+            </div> 
+            <span class="icon" onclick="showmenu()">&#9776;</span>
+        </nav>
+        <div class="text-box">
+            <h1></h1>
+            <p>Goel institute of technology and management  provide one of the earliest form of technical studies,<br>which has been vital in setting up the standard of brilliance.</p>
+             <a href="Admission_page.html" class="hero-btn">Admission Open</a>
+        </div>
+    </section>
+
+
+
+
+
+
+       
+
+<section class="course" id="course_call">
+    <h1>Courses We Offer</h1>
+    <p>We are offering two best courses for students at Goel Institute of Technology and Management.</p>
+
+    <div class="course-container">
+        <!-- BTech Course -->
+        <div class="course-card">
+            <img src="library1.jpeg" alt="BTech Course" class="course-img">
+            <div class="course-info">
+                <h2><i class="fas fa-laptop-code"></i> BTech</h2>
+                <p>BTech (Bachelor of Technology) is a four-year program that provides students with the knowledge, skills, and technical expertise required to pursue careers in various fields of engineering and technology.</p>
+                <a href="btech-course.html" class="cta-btn">Learn More</a>
+                <div class="branches-list" id="btech-branches">
+                    <ul>
+                        <li><a href="it.html">Information Technology</a></li>
+                        <li><a href="btech-cse.html">Computer Science Engineering</a></li>
+                        <li><a href="btech-ece.html">Electronics and Communication Engineering</a></li>
+                        <li><a href="btech-mech.html">Mechanical Engineering</a></li>
+                        <li><a href="btech-civil.html">Civil Engineering</a></li>
+                        <li><a href="btech-eee.html">Electrical and Electronics Engineering</a></li>
+                        <li><a href="btech-biotech.html">Biotechnology</a></li>
+                        <li><a href="btech-aero.html">Aeronautical Engineering</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- MBA Course -->
+        <div class="course-card">
+            <img src="mba.jpg" alt="MBA Course" class="course-img">
+            <div class="course-info">
+                <h2><i class="fas fa-briefcase"></i> MBA</h2>
+                <p>MBA (Master of Business Administration) is a graduate-level program focused on developing leadership, managerial, and entrepreneurial skills for careers in business and management.</p>
+                <a href="mba_couse.html" class="cta-btn">Learn More</a>
+                <div class="branches-list" id="mba-branches">
+                    <ul>
+                        <li><a href="mba-finance.html">Finance</a></li>
+                        <li><a href="mba-marketing.html">Marketing</a></li>
+                        <li><a href="mba-hr.html">Human Resources</a></li>
+                        <li><a href="mba-operations.html">Operations</a></li>
+                        <li><a href="mba-it.html">Information Technology</a></li>
+                        <li><a href="mba-entrepreneurship.html">Entrepreneurship</a></li>
+                        <li><a href="mba-analytics.html">Business Analytics</a></li>
+                        <li><a href="mba-consulting.html">Consulting</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal for BTech and MBA -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h2 id="modal-title">Course Details</h2>
+        <p id="modal-description">Detailed information about the course...</p>
+    </div>
+</div>
+
+<script>
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDescription = document.getElementById('modal-description');
+
+    function openModal(course) {
+        if (course === 'BTech') {
+            modalTitle.textContent = 'BTech Course Details';
+            modalDescription.textContent = 'Detailed information about the BTech course goes here...';
+        } else if (course === 'MBA') {
+            modalTitle.textContent = 'MBA Course Details';
+            modalDescription.textContent = 'Detailed information about the MBA course goes here...';
+        }
+        modal.style.display = 'block';
+    }
+
+    function closeModal() {
+        modal.style.display = 'none';
+    }
+
+    // Close modal if clicked outside
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            closeModal();
+        }
+    }
+
+    // Show Branches List when hovering over Course
+    function showBranches(course) {
+        const branches = document.getElementById(course + '-branches');
+        branches.classList.add('active');
+    }
+
+    function hideBranches(course) {
+        const branches = document.getElementById(course + '-branches');
+        branches.classList.remove('active');
+    }
+
+    // Add event listeners to show/hide branches
+    document.querySelector('.course-card:nth-child(1)').addEventListener('mouseover', () => showBranches('btech'));
+    document.querySelector('.course-card:nth-child(1)').addEventListener('mouseout', () => hideBranches('btech'));
+    document.querySelector('.course-card:nth-child(2)').addEventListener('mouseover', () => showBranches('mba'));
+    document.querySelector('.course-card:nth-child(2)').addEventListener('mouseout', () => hideBranches('mba'));
+</script>
+
+
+   
+    
+
+<!-- Campus Section -->
+<section class="campus">
+    <!-- Main Heading with Marquee Effect -->
+    <h1 class="marquee">
+        <marquee scrollamount="6" behavior="scroll" direction="left">
+            <u><i>Our Amazing Campus</i></u>
+        </marquee>
+    </h1>
+
+    <div class="campus-content">
+        <!-- Environment Section -->
+        <div class="campus-col environment">
+            <img src="campusgitm.webp" alt="Campus Environment">
+            <div class="layer">
+                <h3>Environment</h3>
+                <p>Our campus is surrounded by lush greenery, offering a serene and inspiring environment for students to learn and grow.</p>
+            </div>
+        </div>
+
+        <!-- Community Section -->
+        <div class="campus-col community">
+            <img src="community1.webp" alt="Campus Community">
+            <div class="layer">
+                <h3>Community</h3>
+                <p>Our vibrant campus community is diverse, inclusive, and welcoming. Students engage in various activities, fostering collaboration, and friendship.</p>
+            </div>
+        </div>
+
+        <!-- Education Section -->
+        <div class="campus-col education">
+            <img src="class1.jpg" alt="Campus Education">
+            <div class="layer">
+                <h3>Education</h3>
+                <p>With state-of-the-art facilities and expert faculty, we provide a world-class education that prepares students for the challenges of tomorrow’s workforce.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!--Facilities Section-->
+<div class="facilities">
+     <!-- Main Heading with Marquee Effect -->
+     <h1 class="marquee">
+        <marquee scrollamount="6" behavior="scroll" direction="left">
+            <u><i>Our facilities</i></u>
+        </marquee>
+    </h1>
+    <div class="facilities-container">
+        <div class="facilities-col facilities-col1">
+            <img src="audigitm.webp" alt="Facility 1" class="facilities-col img">
+            <div class="layer">
+                <h3>auditorium</h3>
+                <p>The auditorium of our college is a vibrant hub for cultural, academic, and social activities.</p>
+            </div>
+           
+        </div>
+        <div class="facilities-col facilities-col2">
+            <img src="canteen1.jpeg" alt="Facility 2"class="facilities-col img">
+            <div class="layer">
+                <h3>canteen</h3>
+                <p>Our college canteen is a popular hub that serves a variety of delicious and affordable food options to students and staff.</p>
+            </div>
+            
+        </div>
+        <div class="facilities-col facilities-col3">
+            <img src="hostel2.webp" alt="Facility 3" class="facilities-col img">
+            <div class="layer">
+                <h3>hostel</h3>
+                <p>Our college hostel is a safe and convenient residence that provides students with a home-like experience. </p>
+            </div>
+          
+        </div>
+    </div>
+</div>
+
+<!--Footer-->
+<section class="footer">
+    <h4>About Us</h4>
+    <p>Goel Institute of Technology and Management provides one of the earliest forms of technical studies, vital in setting up the standard of excellence.
+        © All right reserved 2021 GGI IT Team
+
+
+    </p>
+    <p id="copyright">Made By &#10084; Elite Squad</p>
+</section>
+
+<!--JavaScript-->
+<script src="javascript/main_script.js"></script>
+
+</body>
+</html>

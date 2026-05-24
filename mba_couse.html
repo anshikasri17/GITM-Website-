@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBA Course Details</title>
+    <style>
+        /* Basic Styling */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f1f1f1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Unified Header Styling */
+        .course-header {
+            position: relative;
+            background: linear-gradient(135deg, #00bcd4, #009688);
+            color: white;
+            padding: 20px 10px;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            background-size: 200% 200%;
+            animation: gradientBackground 5s ease infinite;
+        }
+
+        /* Gradient Animation */
+        @keyframes gradientBackground {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .course-header h1 {
+            font-size: 3.5em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 4px 4px 20px rgba(0, 0, 0, 0.4);
+            animation: textReveal 3s ease-out forwards;
+        }
+
+        /* Text Reveal Animation */
+        @keyframes textReveal {
+            0% {
+                transform: scaleX(0);
+                transform-origin: left;
+            }
+            100% {
+                transform: scaleX(1);
+                transform-origin: left;
+            }
+        }
+
+        .course-header p {
+            font-size: 1.3em;
+            color: #e0f2f1;
+            margin-top: 10px;
+            opacity: 0;
+            animation: fadeIn 2s ease-out 1s forwards;
+        }
+
+        /* Fade-in Animation */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .course-boxes {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4 boxes per row */
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .box {
+            background-color: #fff;
+            border: 2px solid #ddd;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+        }
+
+        .box:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+        }
+
+        .box img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .box h3 {
+            margin-top: 20px;
+            color: #333;
+            font-size: 1.6em;
+            font-weight: 700;
+        }
+
+        .box p {
+            font-size: 1.2em;
+            color: #555;
+            margin-top: 10px;
+        }
+
+        /* Wrapper Styling */
+        .course-wrapper {
+            background-color: #f9f9f9;
+            padding: 50px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-wrapper h3 {
+            color: #009688;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Unified Course Header Section -->
+    <div class="course-header">
+        <h1>MBA Course Details</h1>
+        <p>Explore different modules and aspects of the MBA program at Goel Institute of Technology and Management.</p>
+    </div>
+
+    <div class="container">
+        <!-- Wrapper for Course Information -->
+        <div class="course-wrapper">
+            <h3>Explore the Modules</h3>
+            <div class="course-boxes">
+                <!-- Module 1 -->
+                <div class="box">
+                    <img src="finance.webp" alt="Finance">
+                    <h3>Finance</h3>
+                    <p>Learn the core principles of financial management, investment analysis, and corporate finance.</p>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="box">
+                    <img src="marketing.jpg" alt="Marketing">
+                    <h3>Marketing</h3>
+                    <p>Understand market research, consumer behavior, and strategic marketing techniques.</p>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="box">
+                    <img src="MBA_In_HR.avif" alt="Human Resources">
+                    <h3>Human Resources</h3>
+                    <p>Develop skills in managing people, HR strategies, and organizational behavior.</p>
+                </div>
+
+                <!-- Module 4 -->
+                <div class="box">
+                    <img src="It mba.jpg" alt="Information Technology">
+                    <h3>Information Technology</h3>
+                    <p>Learn how technology impacts businesses and how to integrate IT into business strategies.</p>
+                </div>
+
+                <!-- Module 5 -->
+                <div class="box">
+                    <img src="entre.jpg" alt="Entrepreneurship">
+                    <h3>Entrepreneurship</h3>
+                    <p>Gain knowledge about starting and running a business, including risk management and innovation.</p>
+                </div>
+
+                <!-- Module 6 -->
+                <div class="box">
+                    <img src="mba branch.jpg" alt="Consulting">
+                    <h3>Consulting</h3>
+                    <p>Learn how to provide expert advice to businesses on strategy, operations, and management.</p>
+                </div>
+
+                <!-- Module 7 -->
+                <div class="box">
+                    <img src="operations.jpg" alt="Operations Management">
+                    <h3>Operations Management</h3>
+                    <p>Master the strategies for improving operational efficiency in business processes.</p>
+                </div>
+
+                <!-- Module 8 -->
+                <div class="box">
+                    <img src="analytics.jpg" alt="Business Analytics">
+                    <h3>Business Analytics</h3>
+                    <p>Learn how to use data to make informed business decisions and improve performance.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

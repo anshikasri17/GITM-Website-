@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Department</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            
+        }
+
+        /* Marquee Section with Logo */
+        .marquee {
+            background-color: #333;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .marquee marquee {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .marquee img {
+            width: 50px;
+            height: auto;
+            margin-left: 15px;
+            vertical-align: middle;
+        }
+
+        /* About the Department Section */
+        .about-section {
+            padding: 50px 20px;
+            background-color:  #baa575;
+            text-align: center;
+        }
+
+        .about-section h2 {
+            font-size: 35px;
+            margin-bottom: 30px;
+        }
+
+        .about-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .about-image img {
+            width: 400px;
+            height: 300px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-content {
+            max-width: 600px;
+            font-size: 18px;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+/* HOD Section Styling */
+.hod-section {
+    background: linear-gradient(to bottom, #7bbbe5, #003c78);
+    
+    padding: 60px 40px; /* Padding for spacing */
+    color: #fff;
+    font-family: 'Helvetica Neue', sans-serif;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(207, 71, 71, 0.1);
+    margin-top: 30px;
+    transition: background 0.5s ease-in-out;
+    
+    /* Full-width box */
+    width: 100%;
+    height: 500px; /* Set height */
+    margin: 40px 0; /* Margin at top and bottom */
+}
+
+/* For responsiveness */
+@media (max-width: 768px) {
+    .hod-section {
+        width: 100%; /* Full width */
+        height: auto; /* Let the height adjust based on content */
+        padding: 10px 20px; /* Reduced padding */
+    }
+}
+
+/* Marquee effect on Heading */
+.marquee {
+    font-size: 40px; /* Reduced font size */
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 20px; /* Reduced bottom margin */
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 5px rgba(14, 5, 170, 0.5);
+    animation: marquee 12s linear infinite;
+}
+
+/* Animation Keyframes for Marquee effect */
+@keyframes marquee {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+/* HOD Container: Flexbox layout for left text and right image */
+.hod-container {
+    display: flex;
+    justify-content: center; /* Center content horizontally */
+    align-items: center; /* Center content vertically */
+    gap: 20px; /* Reduced gap between text and image */
+    flex-wrap: nowrap; /* Prevent wrapping */
+    margin-top: 10px;
+    width: 100%;
+}
+
+/* HOD Image Styling with Hover effect */
+.hod-image .image-wrapper {
+    position: relative;
+    width: 250px; /* Adjusted width of image */
+    height: 250px; /* Adjusted height of image */
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+/* Smooth transition between images */
+.hod-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.6s ease-in-out;
+    border-radius: 50%;
+}
+
+/* Initially, the hover image is hidden */
+.hod-image .hover-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+    border-radius: 50%;
+}
+
+/* Hover effect to fade in the new image */
+.hod-image:hover .main-image {
+    opacity: 0;
+}
+
+.hod-image:hover .hover-image {
+    opacity: 1;
+}
+
+/* Hover effect to subtly expand image container */
+.hod-image:hover {
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Card Container */
+.hod-info .card {
+    width: 500px; /* Smaller width for card */
+    height: auto;
+    perspective: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 15px; /* Reduced padding */
+}
+
+/* Front and Back of the Card */
+.card .card-front, .card .card-back {
+    position: absolute;
+    width: 100%;
+    height: auto;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    border-radius: 10px;
+    padding: 15px; /* Reduced padding */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.6s ease-in-out;
+    text-align: center;
+}
+
+/* Front side of the card - Mr. Shivam Shukla Bio */
+.card .card-front {
+    background-color: #fff;
+    color: #333;
+    transform: rotateY(0deg);
+}
+
+/* Back side of the card - HoD Message */
+.card .card-back {
+    background-color: #f5f5f5;
+    color: #333;
+    transform: rotateY(180deg);
+    padding: 15px;
+}
+
+/* Hover effect for card flip */
+.card:hover .card-front {
+    transform: rotateY(-180deg);
+}
+
+.card:hover .card-back {
+    transform: rotateY(0deg);
+}
+
+/* HOD Name Styling */
+.hod-info .card .card-front h3 {
+    font-size: 22px; /* Reduced font size */
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 15px; /* Reduced margin */
+    text-align: center;
+}
+
+/* Bio paragraph styling */
+.hod-info .card .card-front .bio {
+    font-size: 14px; /* Smaller font size */
+    line-height: 1.5;
+    color: #555;
+    text-align: center;
+    margin-bottom: 15px;
+    padding: 0 10px; /* Reduced padding */
+    max-height: none;
+}
+
+/* HoD message styling */
+.hod-info .card .card-back h3 {
+    font-size: 18px; /* Smaller font size */
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.hod-info .card .card-back p {
+    font-size: 14px; /* Smaller font size */
+    line-height: 1.5;
+    color: #555;
+    text-align: center;
+    padding: 0 10px; /* Reduced padding */
+    max-height: none;
+}
+
+/* New Header Styling (Positioned higher up) */
+.hod-section h2 {
+    font-size: 36px; /* Slightly larger size for the header */
+    margin-top: -40px; /* Moved up more */
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 10px rgba(14, 5, 170, 0.5);
+}
+
+/* Added transform property to move text box slightly up */
+.hod-info {
+    transform: translateY(-100px); /* Move the text box further upwards */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hod-container {
+        flex-direction: column; /* Stack the content vertically */
+        align-items: center;
+    }
+
+    .hod-info .card {
+        width: 300px; /* Smaller width for mobile */
+    }
+
+    .hod-image .image-wrapper {
+        width: 200px; /* Smaller image on mobile */
+        height: 200px;
+    }
+
+    .hod-section {
+        height: auto;
+        padding: 10px 20px;
+    }
+
+    .hod-section h2 {
+        margin-top: 0; /* Remove margin for small screens */
+    }
+
+    /* Move text box upwards on small screens as well */
+    .hod-info {
+        transform: translateY(-20px); /* Move slightly upwards on smaller screens */
+    }
+}
+/* Events Section */
+.events-section {
+    padding: 80px 20px; /* Increased padding for better spacing */
+    background: linear-gradient(to left, #58d287, #0e5433);
+    
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    border-radius: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header Style */
+.events-section h2 {
+    font-size: 40px; /* Larger header size */
+    margin-bottom: 30px;
+    color: #1e3d58; /* Slightly darker blue for the title */
+    font-weight: 700;
+    text-transform: uppercase; /* Make it more prominent */
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 5px rgba(14, 5, 170, 0.3); /* Text shadow for depth */
+    animation: slideIn 1s ease-out; /* Animation for the header */
+}
+
+/* Animating events-section header */
+@keyframes slideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Events Container: Flexible layout for event boxes */
+.events-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px; /* Increased gap between boxes */
+    flex-wrap: wrap;
+    margin-top: 40px; /* Top margin for spacing */
+    animation: fadeInUp 1s ease-out; /* Animation for event boxes */
+}
+
+/* Animating the event boxes' appearance */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Event Box Styling */
+.event-box {
+    width: 320px; /* Slightly wider boxes */
+    padding: 30px; /* Increased padding for better content spacing */
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Larger shadow for depth */
+    text-align: center;
+    transition: all 0.3s ease; /* Smooth transition for hover effects */
+    position: relative;
+    z-index: 0;
+    margin-top: 20px;
+    overflow: hidden; /* Ensures elements inside do not overflow */
+    border: 1px solid #ddd; /* Light border for better definition */
+}
+
+/* Hover Effect for Event Box */
+.event-box:hover {
+    transform: translateY(-10px); /* Slight upward movement */
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2); /* Larger shadow on hover */
+    z-index: 2; /* Ensure the hovered item is on top */
+}
+
+/* Event Box Image Styling */
+.event-box img {
+    width: 100%;
+    height: 200px; /* Adjusted image size */
+    object-fit: cover; /* Ensures the image covers the box */
+    border-radius: 10px;
+    transition: transform 0.5s ease, opacity 0.5s ease; /* Smooth transition for hover effects */
+}
+
+/* Hover Effect on Image */
+.event-box:hover img {
+    transform: scale(1.1); /* Slight zoom-in effect */
+    opacity: 0.8; /* Slight fade effect */
+}
+
+/* Event Box Header */
+.event-box h3 {
+    font-size: 24px; /* Increased header size */
+    font-weight: 600;
+    color: #333;
+    margin-top: 15px;
+    text-transform: capitalize; /* Capitalize event titles */
+    letter-spacing: 1px;
+}
+
+/* Event Box Description */
+.event-box p {
+    font-size: 16px;
+    color: #777; /* Lighter grey for text */
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Add a gradient background on hover */
+.event-box:hover::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0, 176, 255, 0.7), rgba(48, 159, 255, 0.7));
+    z-index: -1; /* Place it behind the content */
+    transition: background 0.3s ease;
+}
+
+/* Event Box Icons (Optional): Adding an icon for events */
+.event-box .event-icon {
+    font-size: 40px;
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+/* Add transitions to icon on hover */
+.event-box .event-icon:hover {
+    color: #ff6600; /* Change color on hover */
+    transform: scale(1.1); /* Zoom effect on hover */
+}
+
+/* Responsive Design for Smaller Screens */
+@media (max-width: 768px) {
+    .events-container {
+        flex-direction: column;
+        align-items: center; /* Center the content vertically on small screens */
+    }
+
+    .event-box {
+        width: 90%; /* Take up more width on small screens */
+        padding: 20px;
+    }
+
+    .events-section h2 {
+        font-size: 30px; /* Smaller header font on mobile */
+    }
+}
+.event-box img {
+    width: 100%; /* Ensure the image takes up full width */
+    height: 250px; /* Adjust height to fit within the event box */
+    object-fit: contain; /* Ensure the entire image is visible (no cropping) */
+    border-radius: 10px; /* Rounded corners for the image */
+    transition: transform 0.5s ease, opacity 0.5s ease; /* Smooth transition for hover effects */
+}
+
+
+
+        /* Global Styles */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: #f0f4f8; /* Light background for the whole page */
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #333;
+            margin: 40px 0;
+        }
+
+        /* Marquee Section */
+      
+
+        .marquee p {
+            margin: 0;
+            color: white;
+            font-size: 20px;
+            
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+
+/* Faculty Section */
+.faculty-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.faculty-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.faculty-box {
+    position: relative;
+    width: 200px;
+    height: 250px;
+    overflow: hidden;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    transition: transform 0.3s ease-in-out;
+    background: #f8f8f8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.faculty-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.faculty-name {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.faculty-box:hover {
+    transform: scale(1.05);
+}
+
+.faculty-box:hover .faculty-name {
+    opacity: 1;
+}
+
+.cta-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #007BFF;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    text-align: center;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+.cta-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Responsive Fix */
+@media (max-width: 850px) {
+    .faculty-row {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+}
+
+    </style>
+</head>
+<body>
+ 
+        <!-- Marquee Section with Logo -->
+        <div class="marquee">
+            <p>Welcome to the IT Department</p>
+        </div>
+    
+        <!-- About the Department Section -->
+        <section class="about-section">
+            <h2>About the Department</h2>
+            <div class="about-container">
+                <div class="about-image">
+                    <img src="itlab.jpg" alt="Department Image">
+                </div>
+                <div class="about-content">
+                    <p>Division of Information Technology Engineering was set up in the year 2008, with the target of giving quality training in the field of Information Technology. The division expects to be the Center of Excellence in giving worldwide standard training and conference in the field of Information Technology and designing subsequently focuses to deliver internationally capable and self-restrained PC engineers. With quickly developing innovation and constant requirement for advancement, the office has consistently created quality experts, standing firm on significant footholds in the data innovation industry in India and abroad.</p>
+                </div>
+                <div class="about-image">
+                    <img src="itlab2.jpg" alt="Department Image">
+                </div>
+            </div>
+    
+            <!-- Call to Action Button -->
+            <div class="cta-container">
+                <a href="#courses" class="cta-btn">Join Our Courses</a>
+            </div>
+        </section>
+    
+    
+<!-- HOD Section (Brief Profile) -->
+<!-- HOD Section (Brief Profile) -->
+<section class="hod-section">
+    <h2 class="marquee">Head of Department</h2>
+    <div class="hod-container">
+        <div class="hod-image">
+            <div class="image-wrapper">
+                <img src="shivam-shukla.jpg" alt="HOD Image" class="main-image">
+                <img src="shivam-shukla-new.jpg" alt="New HOD Image" class="hover-image">
+            </div>
+        </div>
+        <div class="hod-info">
+            <div class="card">
+                <div class="card-front">
+                    <h3 class="hod-name">Mr. Shivam Shukla</h3>
+                    <p class="bio">
+                        He has completed his M.Tech in Computer Science from Babasaheb Bhimrao Ambedkar Central University Lucknow and B.Tech in Computer Science and Engineering from Dr. A.PJ Abdul Kalam Technical University. He has strong work experience in industries as well as academics. He successfully completed many projects. His research area is Digital Image Processing and Homomorphic Encryption.
+                    </p>
+                </div>
+                <div class="card-back">
+                    <h3>HoD Message</h3>
+                    <p>
+                        Learning is a continuous process and does not end with the acquisition of a degree, especially because steady and rapid advances in Information Technology shorten the life of tools and techniques prevalent today. Therefore, we do not aim to make our students walking manuals of any language or package. Instead, they are given a strong foundation in Information Technology and problem-solving techniques and are made adaptable to changes. We believe that this approach to teaching-learning, coupled with practical experience gained during Industrial Training in reputed organizations, equips our students to handle the challenges posed by the software industry. I am confident that you will find our students worthy of your organization.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="events-section">
+    <h2>Upcoming Events</h2>
+    <div class="events-container">
+        <!-- Event Box 1 -->
+        <div class="event-box">
+            <div class="event-icon">
+                <i class="fas fa-calendar-alt"></i> <!-- Example icon for the event -->
+            </div>
+            <img src="hackathon.jpg" alt="Event 1 Image"> <!-- Replace with your event image -->
+            <h3>hackathon 2025</h3>
+            <p>This is a description of the first event. Come and join us for an exciting experience.</p>
+        </div>
+
+        <!-- Event Box 2 -->
+        <div class="event-box">
+            <div class="event-icon">
+                <i class="fas fa-rocket"></i> <!-- Example icon for the event -->
+            </div>
+            <img src="Codefest.jpg" alt="Event 2 Image"> <!-- Replace with your event image -->
+            <h3>codefest</h3>
+            <p>This is a description of the second event. Get ready to network and learn with experts.</p>
+        </div>
+
+        <!-- Event Box 3 -->
+        <div class="event-box">
+            <div class="event-icon">
+                <i class="fas fa-users"></i> <!-- Example icon for the event -->
+              
+            </div>
+            <img src="guest-lecture.jpg" alt="Event 3 Image"> <!-- Replace with your event image -->
+            <h3>workshops</h3>
+            <p>This is a description of the third event. Don't miss out on the most innovative event of the year.</p>
+        </div>
+    </div>
+</section>
+
+   <!-- Marquee Section -->
+   <div class="marquee">
+    <p>Welcome to the IT Department - Our Faculty</p>
+</div>
+
+    <div class="faculty-section">
+        <div class="faculty-row">
+            <!-- Faculty Member 1 -->
+            <div class="faculty-box">
+                <img src="shubham.jpg" alt="Shubham Mishra" class="faculty-img">
+                <div class="faculty-name"><p>Shubham Mishra</p></div>
+            </div>
+            <!-- Faculty Member 2 -->
+            <div class="faculty-box">
+                <img src="neha.jpg" alt="Neha singh" class="faculty-img">
+                <div class="faculty-name"><p>Neha singh</p></div>
+            </div>
+            <!-- Faculty Member 3 -->
+            <div class="faculty-box">
+                <img src="anika.jpg" alt="Anika Bisht" class="faculty-img">
+                <div class="faculty-name"><p>Anika Bisht</p></div>
+            </div>
+           
+
+        <div class="faculty-row">
+             <!-- Faculty Member 4 -->
+             <div class="faculty-box">
+                <img src="nikhat.jpg" alt="Nikhat Akhtar" class="faculty-img">
+                <div class="faculty-name"><p>Nikhat Akhtar</p></div>
+            </div>
+        </div>
+            <!-- Faculty Member 5 -->
+            <div class="faculty-box">
+                <img src="gautami.jpg" alt="Gautami Awasthi" class="faculty-img">
+                <div class="faculty-name"><p>Gautami Awasthi</p></div>
+            </div>
+            <!-- Faculty Member 6 -->
+            <div class="faculty-box">
+                <img src="ankita.jpg" alt="Ankita Dubey" class="faculty-img">
+                <div class="faculty-name"><p>Ankita Dubey</p></div>
+            </div>
+           
+        </div>
+    </div>
+
+
+
+
+    <!-- Call-to-Action Button -->
+    <a href="#" class="cta-btn">Contact Faculty</a>
+</section>
+
+<!-- Footer Section -->
+<footer>
+    <p>&copy; 2025 IT Department. All rights reserved.</p>
+</footer>
+</body>
+</html>
+  
